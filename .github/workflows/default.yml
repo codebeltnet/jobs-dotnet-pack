@@ -52,12 +52,18 @@ on:
         required: false
         type: number
         default: 15
+    outputs:
+      package-ids:
+        description: Comma-separated NuGet package IDs of the projects that are packable in the pack scope, as evaluated by MSBuild for the selected configuration.
+        value: ${{ jobs.pack.outputs.package-ids }}
 
 jobs:
   pack:
     name: 📦 Pack
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ inputs.timeout-minutes }}
+    outputs:
+      package-ids: ${{ steps.pack.outputs.package-ids }}
     steps:
       - name: Checkout requested ref for package provenance
         if: ${{ inputs.ref != '' }}
@@ -102,7 +108,8 @@ jobs:
           projects: ${{ inputs.projects }}
           verbosity-level: ${{ inputs.verbosity-level }}
 
-      - name: Pack for ${{ inputs.configuration }}
+      - id: pack
+        name: Pack for ${{ inputs.configuration }}
         uses: codebeltnet/dotnet-pack@v3
         with:
           configuration: ${{ inputs.configuration }}

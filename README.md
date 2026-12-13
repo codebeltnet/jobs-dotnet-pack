@@ -64,7 +64,14 @@ This workflow has no secrets.
 
 #### Outputs
 
-This workflow has no outputs.
+```yaml
+outputs:
+  # Comma-separated NuGet package IDs of the projects that are packable in the pack scope,
+  # as evaluated by MSBuild for the selected configuration.
+  package-ids:
+```
+
+Pass `package-ids` to release validation, for example the `expected-package-ids` input of [nuget-release-validate](https://github.com/codebeltnet/nuget-release-validate), to prove that every packable project produced a package without maintaining a separate package list. When the workflow is called from a matrix, GitHub keeps the output of the last matrix job to finish, so call it without a matrix when its output is consumed.
 
 #### Example
 
