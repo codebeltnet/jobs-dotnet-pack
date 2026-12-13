@@ -110,7 +110,7 @@ jobs:
 
       - id: pack
         name: Pack for ${{ inputs.configuration }}
-        uses: codebeltnet/dotnet-pack@f81adc795d3d7af0817b89384e4884ed7975de37 # v3.1.0 candidate
+        uses: codebeltnet/dotnet-pack@v3
         with:
           configuration: ${{ inputs.configuration }}
           verbosity-level: ${{ inputs.verbosity-level }}
